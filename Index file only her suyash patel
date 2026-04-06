@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Website 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #fff;
+    }
+    .page {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: white;
+      color: #ff4d6d;
+    }
+  </style>
+  <audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+</head>
+<body>  <div id="page1" class="page active">
+    <h1>💖 LET ME TELL YOU THE NAME OF THE PERSON I LIKE 💖</h1>
+    <p>👉 FOR THAT TAP NEXT 👉 😍</p>
+    <button onclick="nextPage(2)">Next ➡️</button>
+  </div>  <div id="page2" class="page">
+    <h1>⏳ WAIT I’M TELLING YOU THE NAME ⏳</h1>
+    <p>✋ JUST WAIT 🫸🏻 😜</p>
+    <button onclick="nextPage(3)">Next ➡️</button>
+  </div>  <div id="page3" class="page">
+    <h1>🙈 THE NAME OF THAT GIRL IS 🙊</h1>
+    <p>🫣💓✨</p>
+    <button onclick="nextPage(4)">Next ➡️</button>
+  </div>  <div id="page4" class="page">
+    <h1>😝 NO I DON'T WANT TO TELL YOU 😝</h1>
+    <p>⏳ WAIT FOR THE RIGHT TIME 💭</p>
+    <button onclick="nextPage(5)">Next ➡️</button>
+  </div>  <div id="page5" class="page">
+    <h1>😂 JUST HAVING SOME FUN 😂</h1>
+    <p>👉 SWIPE / TAP NEXT 👉 💫</p>
+    <button onclick="nextPage(6)">Next ➡️</button>
+  </div>  <div id="page6" class="page">
+    <h1>💖 THE NAME IS "RASHI (PANDA)" 💖</h1>
+    <p>😍 I ALSO HAVE SOMETHING FOR YOU 💌</p>
+    <button onclick="nextPage(7)">Next ➡️</button>
+  </div>  <div id="page7" class="page">
+    <h1>💌 LETTER FOR HER 💌</h1>
+    <img src="page7.jpg" alt="Letter Image" style="max-width:90%; border-radius:15px; margin-top:20px; box-shadow:0 0 20px rgba(0,0,0,0.3);">
+    <button onclick="nextPage(8)">Next ➡️</button>
+  </div>  <div id="page8" class="page">
+    <h1>💖 SECOND LETTER 💖</h1>
+    <img src="page8.jpg" alt="Second Letter" style="max-width:90%; border-radius:15px; margin-top:20px; box-shadow:0 0 20px rgba(0,0,0,0.3);">
+  </div>  <script>
+    function nextPage(pageNumber) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById('page' + pageNumber).classList.add('active');
+    }
+
+    // Typing animation
+    function typeText(element, text, speed = 50) {
+      let i = 0;
+      element.innerHTML = "";
+      function typing() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        }
+      }
+      typing();
+    }
+
+    window.onload = () => {
+      typeText(document.querySelector('#page1 h1'), '💖 LET ME TELL YOU THE NAME OF THE PERSON I LIKE 💖');
+    }
+  </script></body>
+</html>
